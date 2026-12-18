@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uçak Bileti Fiyat Analizi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Havayollarına Göre En Ucuz Uçak Biletleri Section (Figma 1:18091) -->
+  <section class="price-section" data-node-id="1:18091">
+
+    <!-- Header -->
+    <div class="section-header">
+      <div class="header-content">
+        <h2 class="header-title">Uçak Bileti Fiyat Analizi</h2>
+        <p class="header-subtitle">Ne zaman uçacağına ve hangi havayolunu seçeceğine fiyat geçmişine bakarak karar ver.</p>
+      </div>
+      <div class="segmented segmented--header" role="tablist">
+        <button type="button" class="segment is-active" role="tab" aria-selected="true">Ne zaman uçmalı?</button>
+        <button type="button" class="segment" role="tab" aria-selected="false">Hangi havayolu daha ucuz?</button>
+      </div>
+    </div>
+
+    <!-- Search Filters -->
+    <div class="search-filters">
+      <div class="input">
+        <i class="input-icon fa-solid fa-plane-departure" aria-hidden="true"></i>
+        <div class="input-text">
+          <span class="input-label">Kalkış</span>
+          <span class="input-value">İstanbul (IST)</span>
+        </div>
+        <i class="input-caret fa-solid fa-angle-down" aria-hidden="true"></i>
+      </div>
+
+      <button type="button" class="change-button" aria-label="Kalkış ve varışı değiştir">
+        <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+      </button>
+
+      <div class="input">
+        <i class="input-icon fa-solid fa-plane-arrival" aria-hidden="true"></i>
+        <div class="input-text">
+          <span class="input-label">Varış</span>
+          <span class="input-value">Antalya (AYT)</span>
+        </div>
+        <i class="input-caret fa-solid fa-angle-down" aria-hidden="true"></i>
+      </div>
+
+      <div class="combobox" id="airline-combobox">
+        <button type="button" class="input combobox-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="airline-list">
+          <i class="input-icon fa-brands fa-font-awesome" aria-hidden="true"></i>
+          <span class="input-text">
+            <span class="input-placeholder" id="airline-value">Tüm Hava Yolları</span>
+          </span>
+          <i class="input-caret fa-solid fa-angle-down" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown" id="airline-list" role="listbox" aria-multiselectable="true" hidden>
+          <li class="dropdown-option" role="option" aria-selected="false" data-value="THY">
+            <img src="assets/logo-thy.svg" alt="" />
+            <span class="dropdown-option-name">THY</span>
+            <span class="dropdown-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </li>
+          <li class="dropdown-option" role="option" aria-selected="false" data-value="Pegasus">
+            <img src="assets/logo-pegasus.svg" alt="" />
+            <span class="dropdown-option-name">Pegasus</span>
+            <span class="dropdown-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </li>
+          <li class="dropdown-option" role="option" aria-selected="false" data-value="AJet">
+            <img src="assets/logo-ajet.svg" alt="" />
+            <span class="dropdown-option-name">AJet</span>
+            <span class="dropdown-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </li>
+          <li class="dropdown-option" role="option" aria-selected="false" data-value="SunExpress">
+            <img src="assets/logo-sunexpress.svg" alt="" />
+            <span class="dropdown-option-name">SunExpress</span>
+            <span class="dropdown-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="toggle-group" role="radiogroup">
+        <label class="radio">
+          <input type="radio" name="trip-type" value="one-way" checked />
+          <span class="radio-box" aria-hidden="true"><img src="assets/radio-checked.svg" width="24" height="24" alt="" /></span>
+          <span class="radio-text">Tek Yön</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="trip-type" value="round-trip" />
+          <span class="radio-box" aria-hidden="true"><img src="assets/radio-checked.svg" width="24" height="24" alt="" /></span>
+          <span class="radio-text">Gidiş-Dönüş</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Flight Price Chart -->
+    <div class="price-chart">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Aylara göre havayollarının ortalama fiyat  (TL) Karşılaştırması</h3>
+          <div class="date-range">
+            <button type="button" class="icon-button" aria-label="Önceki dönem"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <span class="date-range-text">Ocak 2026 – Aralık 2026</span>
+            <button type="button" class="icon-button" aria-label="Sonraki dönem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <div class="segmented segmented--chart" role="tablist">
+            <button type="button" class="segment is-active" role="tab" aria-selected="true" aria-label="Grafik" data-view="chart"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></button>
+            <button type="button" class="segment" role="tab" aria-selected="false" aria-label="Tablo" data-view="table"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="chart-area" id="chart-area"></div>
+      </div>
+
+      <aside class="summary-card">
+        <div class="summary-list">
+          <div class="summary-item">
+            <span class="summary-label">En düşük fiyat</span>
+            <span class="summary-value">1.902 TL</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Ortalama fiyat</span>
+            <span class="summary-value">1.902 TL</span>
+          </div>
+          <div class="summary-item summary-item--insight">
+            <div class="summary-text">
+              <span class="summary-label">En ucuz ay</span>
+              <span class="summary-value">Şubat 2027</span>
+            </div>
+            <div class="callout">
+              <i class="callout-icon fa-solid fa-info-circle" aria-hidden="true"></i>
+              <p class="callout-text">Şubat 2027 ayında uçarsan Eylül fiyatlarına göre %27 daha ucuz bilet bulabilirsin. En uygun seçenek Pegasus ile.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="primary-button">
+          <span>İstanbul – Antalya Bileti Ara</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
