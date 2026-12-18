@@ -351,12 +351,15 @@ button {
   width: 100%;
   display: flex;
   align-items: flex-start;
+  justify-content: center;
   gap: 4px;
 }
 
 .graph-item {
   flex: 1 0 0;
   min-width: 16px;
+  /* Bar width from the design's 12-month layout, kept when 6 months are shown. */
+  max-width: 52px;
   height: 240px;
   display: flex;
   flex-direction: column;
@@ -380,6 +383,11 @@ button {
   width: 100%;
   background: var(--bg-primary-lightest);
   border-radius: 12px 12px 0 0;
+}
+
+/* No airline selected: wider bars, so the gap between the six months is ~56px. */
+.chart-bars--wide .graph-item {
+  max-width: 80px;
 }
 
 .graph-item--cheapest .bar-value {
@@ -849,4 +857,35 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Date range paging */
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chart-area.slide-from-right > * {
+  animation: chart-slide-in-right 0.3s ease-out;
+}
+
+.chart-area.slide-from-left > * {
+  animation: chart-slide-in-left 0.3s ease-out;
+}
+
+@keyframes chart-slide-in-right {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes chart-slide-in-left {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-area.slide-from-right > *,
+  .chart-area.slide-from-left > * {
+    animation: none;
+  }
 }
