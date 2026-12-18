@@ -39,18 +39,22 @@ const AVERAGE = [
 // screenshot the user supplied.
 const AIRLINES = {
   THY: {
+    logo: "assets/logo-thy.svg",
     color: "#e9f5fe",
     prices: [1450, 1420, 1850, 1880, 1500, 1560, 1920, null, 1280, 1950, 980, 1300],
   },
   Pegasus: {
+    logo: "assets/logo-pegasus.svg",
     color: "#071f39",
     prices: [1150, 1100, 1600, 1650, 1200, 1250, 1700, null, 990, 1750, 800, 1050],
   },
   AJet: {
+    logo: "assets/logo-ajet.svg",
     color: "#b9d3ea",
     prices: [1050, 1000, 1500, 1550, 1150, 1180, 1620, null, 940, 1680, 760, 990],
   },
   SunExpress: {
+    logo: "assets/logo-sunexpress.svg",
     color: "#7999b5",
     prices: [1250, 1200, 1700, 1720, 1320, 1380, 1800, null, 1100, 1850, 880, 1150],
   },
@@ -348,6 +352,8 @@ function initAirlineCombobox() {
   const trigger = combobox.querySelector(".combobox-trigger");
   const list = document.getElementById("airline-list");
   const value = document.getElementById("airline-value");
+  const logos = document.getElementById("airline-logos");
+  const flag = trigger.querySelector(".input-icon");
 
   const setOpen = (open) => {
     list.hidden = !open;
@@ -355,10 +361,20 @@ function initAirlineCombobox() {
     trigger.setAttribute("aria-expanded", String(open));
   };
 
+  // With a selection, the field shows the selected airlines' logos and
+  // "x hava yolu seçildi" instead of the flag icon and "Tüm Hava Yolları".
   const updateValue = () => {
     const airlines = selectedAirlines();
-    value.textContent = airlines.length ? airlines.join(", ") : "Tüm Hava Yolları";
-    value.classList.toggle("input-value-selected", airlines.length > 0);
+    const hasSelection = airlines.length > 0;
+
+    logos.innerHTML = airlines
+      .map((name) => `<img src="${AIRLINES[name].logo}" alt="${name}" />`)
+      .join("");
+    logos.hidden = !hasSelection;
+    flag.hidden = hasSelection;
+
+    value.textContent = hasSelection ? `${airlines.length} hava yolu seçildi` : "Tüm Hava Yolları";
+    value.classList.toggle("input-value-selected", hasSelection);
   };
 
   trigger.addEventListener("click", () => setOpen(list.hidden));

@@ -626,6 +626,26 @@ button {
   text-overflow: ellipsis;
 }
 
+/* Selected airlines' logos in the airline field */
+.selected-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.selected-logos[hidden],
+.input-icon[hidden] {
+  display: none;
+}
+
+.selected-logos img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
 .dropdown-option-name {
   flex: 1 0 0;
   min-width: 1px;
