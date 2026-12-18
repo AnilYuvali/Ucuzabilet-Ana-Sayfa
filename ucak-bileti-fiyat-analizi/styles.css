@@ -247,61 +247,6 @@ button {
   line-height: 18px;
 }
 
-/* Radio */
-.toggle-group {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-.radio {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.radio input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-  margin: 0;
-}
-
-.radio-box {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  border-radius: 64px;
-  background: var(--bg-white);
-  border: 1px solid var(--radio-stroke);
-}
-
-.radio-box img {
-  position: absolute;
-  inset: -1px;
-  display: none;
-}
-
-.radio input:checked + .radio-box {
-  border-color: transparent;
-}
-
-.radio input:checked + .radio-box img {
-  display: block;
-}
-
-.radio-text {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
 /* Flight price chart */
 .price-chart {
   width: 100%;
