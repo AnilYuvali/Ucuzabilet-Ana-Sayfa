@@ -1,0 +1,907 @@
+/* Design tokens (Figma variables) */
+:root {
+  --text-primary: #00121c;
+  --text-tertiary: #87898a;
+  --text-hero: #007fe8;
+  --text-neutral-light: #e1e2e3;
+  --text-info: #2f5de6;
+  --input-text-focus: #333333;
+  --input-text-filled: #00121c;
+  --input-label-placeholder: #87898a;
+  --input-stroke-filled: #ebecec;
+  --radio-stroke: #008cff;
+  --button-secondary-text: #000e15;
+  --button-primary-bg: #00121c;
+  --text-success: #16834f; /* 4.8:1 on white, readable at 12px */
+
+  --bg-white: #ffffff;
+  --bg-grey-light: #f7f7f7;
+  --bg-surface: #f4f8fc;
+  --bg-primary-lightest: #e6f4ff;
+  --bg-primary-darkest: #00203b;
+  --bg-info-light: #ebf0ff;
+
+  --shadow-level-1: 0 5px 12px 4px #50515108, 0 3px 6px 0 #50515108, 0 1px 2px -2px #50515108;
+
+  --font: "Outfit", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: var(--bg-white);
+  font-family: var(--font);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fa-solid,
+.fa-brands {
+  font-weight: 900;
+}
+
+/* Section */
+.price-section {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Header */
+.section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-content {
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-title {
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.header-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* Segmented control */
+.segmented {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 64px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 64px;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+}
+
+.segment.is-active {
+  background: var(--bg-white);
+  box-shadow: var(--shadow-level-1);
+  color: var(--text-primary);
+}
+
+.segmented--header {
+  width: 355px;
+  background: var(--bg-grey-light);
+}
+
+.segmented--header .segment {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.segmented--chart {
+  background: var(--bg-primary-lightest);
+}
+
+.segmented--chart .segment {
+  height: 32px;
+  padding: 0 12px;
+}
+
+.segmented--chart .segment i {
+  width: 20px;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Search filters */
+.search-filters {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.input {
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--bg-white);
+  border: 1px solid var(--input-stroke-filled);
+  border-radius: 64px;
+  overflow: hidden;
+}
+
+.input-icon,
+.input-caret {
+  width: 18px;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.input-icon {
+  color: var(--text-neutral-light);
+}
+
+.input-caret {
+  color: var(--input-text-filled);
+}
+
+.input-text {
+  flex: 1 0 0;
+  min-width: 1px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  padding-left: 2px;
+}
+
+.input-label {
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+  color: var(--input-label-placeholder);
+  white-space: nowrap;
+}
+
+.input-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--input-text-focus);
+  white-space: nowrap;
+}
+
+.input-placeholder {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--input-label-placeholder);
+  white-space: nowrap;
+}
+
+.change-button {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+  background: var(--bg-primary-lightest);
+  color: var(--text-hero);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Radio */
+.toggle-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radio input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.radio-box {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 64px;
+  background: var(--bg-white);
+  border: 1px solid var(--radio-stroke);
+}
+
+.radio-box img {
+  position: absolute;
+  inset: -1px;
+  display: none;
+}
+
+.radio input:checked + .radio-box {
+  border-color: transparent;
+}
+
+.radio input:checked + .radio-box img {
+  display: block;
+}
+
+.radio-text {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Flight price chart */
+.price-chart {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.chart-card {
+  flex: 1 0 0;
+  min-width: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border-radius: 40px;
+}
+
+.chart-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chart-title {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-button {
+  width: 33px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: var(--bg-white);
+  border-radius: 64px;
+  color: var(--button-secondary-text);
+}
+
+.icon-button i {
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.date-range-text {
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.chart-area {
+  width: 100%;
+  /* Chart height from the design; keeps the layout steady in the table view. */
+  min-height: 332px;
+  padding: 24px;
+  background: var(--bg-white);
+  border-radius: 24px;
+}
+
+.chart-bars {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.month {
+  flex: 1 0 0;
+  min-width: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.month-bars {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.graph-item {
+  flex: 1 0 0;
+  min-width: 16px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.bar-value {
+  width: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.bar {
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  background: var(--bg-primary-lightest);
+  border-radius: 12px 12px 0 0;
+}
+
+.graph-item--cheapest .bar-value {
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.graph-item--cheapest .bar {
+  background: var(--bg-primary-darkest);
+}
+
+.date-selection {
+  width: 59px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-selection i {
+  width: 14px;
+  height: 12px;
+  font-size: 12px;
+  line-height: 12px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.month-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* Summary card */
+.summary-card {
+  width: 282px;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border-radius: 40px;
+}
+
+.summary-list {
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 16px;
+  background: var(--bg-white);
+  border-radius: 24px;
+}
+
+.summary-item--insight {
+  gap: 10px;
+}
+
+.summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-label {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.summary-value {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.callout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--bg-info-light);
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.callout-icon {
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--text-info);
+}
+
+.callout-text {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.primary-button {
+  width: 100%;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--button-primary-bg);
+  border-radius: 64px;
+  color: var(--bg-white);
+  text-align: center;
+}
+
+.primary-button span {
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primary-button i {
+  width: 16px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Airline combobox dropdown */
+.combobox {
+  position: relative;
+  /* 34px = the sibling inputs' 2×16px padding + 2×1px border, which they keep as their
+     flex base size; matching it keeps all three fields the same width as in Figma. */
+  flex: 1 0 34px;
+  min-width: 1px;
+}
+
+.combobox-trigger {
+  width: 100%;
+  text-align: left;
+}
+
+.combobox.is-open .input-caret {
+  transform: rotate(180deg);
+}
+
+.input-text .input-value-selected {
+  color: var(--input-text-focus);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-white);
+  border: 1px solid var(--input-stroke-filled);
+  border-radius: 24px;
+  box-shadow: var(--shadow-level-1);
+}
+
+.dropdown[hidden] {
+  display: none;
+}
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.dropdown-option img {
+  display: block;
+  flex-shrink: 0;
+  /* Logos stay within the 20px line height of the airline name. */
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.dropdown-option:hover,
+.dropdown-option.is-focused {
+  background: var(--bg-surface);
+}
+
+.dropdown-option[aria-selected="true"] {
+  background: var(--bg-primary-lightest);
+}
+
+/* Multi-select airline list */
+.combobox-trigger .input-text {
+  overflow: hidden;
+}
+
+#airline-value {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-option-name {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.dropdown-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--input-stroke-filled);
+  border-radius: 6px;
+  background: var(--bg-white);
+  color: var(--bg-white);
+  font-size: 11px;
+}
+
+.dropdown-check i {
+  visibility: hidden;
+}
+
+.dropdown-option[aria-selected="true"] .dropdown-check {
+  background: var(--radio-stroke);
+  border-color: var(--radio-stroke);
+}
+
+.dropdown-option[aria-selected="true"] .dropdown-check i {
+  visibility: visible;
+}
+
+/* Grouped bar chart (two or more airlines) */
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-primary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.grouped-chart {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: 204px auto;
+  column-gap: 8px;
+  row-gap: 12px;
+}
+
+.y-axis {
+  position: relative;
+}
+
+.y-tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.plot {
+  position: relative;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+}
+
+.grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--input-stroke-filled);
+}
+
+.bar-groups {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 16px;
+}
+
+.bar-group {
+  flex: 1 0 0;
+  min-width: 1px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 8px 8px 0 0;
+}
+
+.bar-group.is-hovered {
+  background: var(--bg-surface);
+}
+
+.group-bar {
+  flex: 1 1 0;
+  max-width: 28px;
+  border-radius: 4px 4px 0 0;
+}
+
+.group-empty {
+  align-self: flex-end;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+}
+
+.x-axis {
+  grid-column: 2;
+  display: flex;
+  gap: 16px;
+}
+
+.x-axis .month-label {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 160px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-white);
+  border: 1px solid var(--input-stroke-filled);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-1);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.tooltip-title {
+  font-weight: 600;
+}
+
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-name {
+  flex: 1 0 auto;
+}
+
+.tooltip-value {
+  font-weight: 600;
+}
+
+.tooltip-row--cheapest .tooltip-name,
+.tooltip-row--cheapest .tooltip-value {
+  color: var(--text-success);
+  font-weight: 600;
+}
+
+/* Table view */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+.price-table th,
+.price-table td {
+  padding: 10px 4px;
+  text-align: center;
+  font-weight: 400;
+}
+
+.price-table thead th {
+  color: var(--text-tertiary);
+  padding-top: 0;
+}
+
+.price-table tbody tr {
+  border-top: 1px solid var(--input-stroke-filled);
+}
+
+.price-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-airline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
