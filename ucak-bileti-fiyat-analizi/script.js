@@ -57,6 +57,10 @@ const AIRLINES = {
 };
 
 const AIRLINE_ORDER = Object.keys(AIRLINES);
+
+// The chart shows six months at a time: Ocak–Haziran, then Temmuz–Aralık.
+const PAGE_SIZE = 6;
+const PAGE_COUNT = Math.ceil(MONTHS.length / PAGE_SIZE);
 const Y_MAX = 2000;
 const Y_TICKS = [2000, 1500, 1000, 500, 0];
 
@@ -67,7 +71,12 @@ const Y_TICKS = [2000, 1500, 1000, 500, 0];
 const state = {
   selected: new Set(), // airline names
   view: "chart", // "chart" | "table"
+  page: 0, // 0: Ocak–Haziran, 1: Temmuz–Aralık
 };
+
+// Indexes (into MONTHS) of the months on the current page.
+const visibleMonths = () =>
+  MONTHS.map((_, i) => i).slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
 
 const formatPrice = (value) => value.toLocaleString("tr-TR");
 
@@ -96,7 +105,8 @@ function airlinePoints(name) {
 }
 
 function renderSingleChart(points) {
-  const columns = MONTHS.map((month, i) => {
+  const columns = visibleMonths().map((i) => {
+    const month = MONTHS[i];
     const point = points[i];
     const item = point
       ? `<div class="graph-item${point.cheapest ? " graph-item--cheapest" : ""}" style="padding-top:${point.top}px">
@@ -138,7 +148,7 @@ function renderGroupedChart(airlines) {
   const yAxis = Y_TICKS.map((tick) => `<span class="y-tick" style="${tickTop(tick)}">${formatPrice(tick)}</span>`).join("");
   const gridLines = Y_TICKS.map((tick) => `<span class="grid-line" style="${tickTop(tick)}"></span>`).join("");
 
-  const groups = MONTHS.map((month, i) => {
+  const groups = visibleMonths().map((i) => {
     const hasData = airlines.some((name) => AIRLINES[name].prices[i] !== null);
     const bars = hasData
       ? airlines
@@ -153,9 +163,9 @@ function renderGroupedChart(airlines) {
     return `<div class="bar-group${hasData ? "" : " bar-group--empty"}" data-month="${i}">${bars}</div>`;
   }).join("");
 
-  const labels = MONTHS.map(
-    (month) => `<p class="month-label">${month.short}<br />${month.year}</p>`
-  ).join("");
+  const labels = visibleMonths()
+    .map((i) => `<p class="month-label">${MONTHS[i].short}<br />${MONTHS[i].year}</p>`)
+    .join("");
 
   return `
     ${renderLegend(airlines)}
@@ -227,12 +237,13 @@ function renderTable(airlines) {
       }))
     : [{ label: "Ortalama", values: AVERAGE.map((point) => (point ? point.price : null)) }];
 
-  const head = MONTHS.map((month) => `<th scope="col">${month.short}<br />${month.year}</th>`).join("");
+  const months = visibleMonths();
+  const head = months.map((i) => `<th scope="col">${MONTHS[i].short}<br />${MONTHS[i].year}</th>`).join("");
   const body = rows
     .map(
       (row) => `<tr>
         <th scope="row"><span class="table-airline">${row.label}</span></th>
-        ${row.values.map((value) => `<td>${value === null ? "–" : formatPrice(value)}</td>`).join("")}
+        ${months.map((i) => `<td>${row.values[i] === null ? "–" : formatPrice(row.values[i])}</td>`).join("")}
       </tr>`
     )
     .join("");
@@ -248,7 +259,8 @@ function renderTable(airlines) {
 // Render
 // ---------------------------------------------------------------------------
 
-function renderChartArea() {
+// `slide` (-1 or 1) plays a short slide-in from that side after a page change.
+function renderChartArea(slide = 0) {
   const area = document.getElementById("chart-area");
   const airlines = selectedAirlines();
 
@@ -262,6 +274,45 @@ function renderChartArea() {
   } else {
     area.innerHTML = renderSingleChart(AVERAGE);
   }
+
+  // Only a page change animates; any other re-render shows the content at once.
+  area.classList.remove("slide-from-left", "slide-from-right");
+  if (slide) {
+    void area.offsetWidth; // restart the animation
+    area.classList.add(slide > 0 ? "slide-from-right" : "slide-from-left");
+  }
+}
+
+// Date range: the arrows move between the two six-month pages.
+function updateDateRange() {
+  const months = visibleMonths();
+  const first = MONTHS[months[0]];
+  const last = MONTHS[months[months.length - 1]];
+  document.getElementById("date-range-text").textContent =
+    `${first.long} ${first.year} – ${last.long} ${last.year}`;
+
+  document.querySelectorAll(".date-range .icon-button").forEach((button) => {
+    const target = state.page + Number(button.dataset.step);
+    button.disabled = target < 0 || target >= PAGE_COUNT;
+  });
+}
+
+function initDateRange() {
+  const area = document.getElementById("chart-area");
+  area.addEventListener("animationend", () => area.classList.remove("slide-from-left", "slide-from-right"));
+
+  document.querySelectorAll(".date-range .icon-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const step = Number(button.dataset.step);
+      const target = state.page + step;
+      if (target < 0 || target >= PAGE_COUNT) return;
+
+      state.page = target;
+      updateDateRange();
+      renderChartArea(step);
+    });
+  });
+  updateDateRange();
 }
 
 // ---------------------------------------------------------------------------
@@ -338,5 +389,6 @@ function initAirlineCombobox() {
 }
 
 renderChartArea();
+initDateRange();
 initSegmentedControls();
 initAirlineCombobox();

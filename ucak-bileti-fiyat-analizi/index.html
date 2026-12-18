@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Havayollarına Göre En Ucuz Uçak Biletleri Section (Figma 1:18091) -->
@@ -89,9 +89,9 @@
         <div class="chart-header">
           <h3 class="chart-title">Aylara göre havayollarının ortalama fiyat  (TL) Karşılaştırması</h3>
           <div class="date-range">
-            <button type="button" class="icon-button" aria-label="Önceki dönem"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <span class="date-range-text">Ocak 2026 – Aralık 2026</span>
-            <button type="button" class="icon-button" aria-label="Sonraki dönem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="icon-button" aria-label="Önceki dönem" data-step="-1"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <span class="date-range-text" id="date-range-text" aria-live="polite">Ocak 2026 – Haziran 2026</span>
+            <button type="button" class="icon-button" aria-label="Sonraki dönem" data-step="1"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
           </div>
           <div class="segmented segmented--chart" role="tablist">
             <button type="button" class="segment is-active" role="tab" aria-selected="true" aria-label="Grafik" data-view="chart"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></button>
@@ -131,6 +131,6 @@
     </div>
   </section>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
