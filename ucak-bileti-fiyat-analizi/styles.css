@@ -385,6 +385,11 @@ button {
   border-radius: 12px 12px 0 0;
 }
 
+/* No airline selected: wider bars, so the gap between the six months is ~56px. */
+.chart-bars--wide .graph-item {
+  max-width: 80px;
+}
+
 .graph-item--cheapest .bar-value {
   line-height: 14px;
   font-weight: 600;

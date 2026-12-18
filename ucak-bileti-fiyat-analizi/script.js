@@ -104,7 +104,7 @@ function airlinePoints(name) {
   });
 }
 
-function renderSingleChart(points) {
+function renderSingleChart(points, { wide = false } = {}) {
   const columns = visibleMonths().map((i) => {
     const month = MONTHS[i];
     const point = points[i];
@@ -123,7 +123,7 @@ function renderSingleChart(points) {
             </div>`;
   }).join("");
 
-  return `<div class="chart-bars">${columns}</div>`;
+  return `<div class="chart-bars${wide ? " chart-bars--wide" : ""}">${columns}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -272,7 +272,8 @@ function renderChartArea(slide = 0) {
   } else if (airlines.length === 1) {
     area.innerHTML = renderSingleChart(airlinePoints(airlines[0]));
   } else {
-    area.innerHTML = renderSingleChart(AVERAGE);
+    // No airline selected: wider bars so the six months fill the chart.
+    area.innerHTML = renderSingleChart(AVERAGE, { wide: true });
   }
 
   // Only a page change animates; any other re-render shows the content at once.
